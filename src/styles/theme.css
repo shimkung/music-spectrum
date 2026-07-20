@@ -1,0 +1,105 @@
+/* 미술가 명화 보색 대비 CSS 테마 변수 정의 */
+
+:root {
+  /* 기본값: 반 고흐 테마 동조 스킨 (Cyberpunk) */
+  --bg-primary: #0a1224;
+  --bg-secondary: rgba(15, 28, 54, 0.65);
+  --bg-tertiary: rgba(20, 38, 70, 0.45);
+  --accent-color: #ffd700;                 /* 고흐 해바라기 옐로우 */
+  --accent-glow: rgba(255, 215, 0, 0.35);
+  --secondary-color: #3b82f6;              /* 테라스 라이트 블루 */
+  --secondary-glow: rgba(59, 130, 246, 0.3);
+  --text-main: #ffffff;
+  --text-muted: #7a8c9e;
+  --border-color: rgba(255, 215, 0, 0.15);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  --font-display: 'Orbitron', 'Outfit', sans-serif;
+  --font-mono: 'Fira Code', 'Courier New', monospace;
+}
+
+/* 1. 반 고흐 (data-theme='cyberpunk') - 밤의 카페테라스 스킨 */
+[data-theme='cyberpunk'] {
+  --bg-primary: #0a1224;
+  --bg-secondary: rgba(15, 28, 54, 0.65);
+  --bg-tertiary: rgba(20, 38, 70, 0.45);
+  --accent-color: #ffd700;
+  --accent-glow: rgba(255, 215, 0, 0.35);
+  --secondary-color: #3b82f6;
+  --secondary-glow: rgba(59, 130, 246, 0.3);
+  --text-main: #ffffff;
+  --text-muted: #7a8c9e;
+  --border-color: rgba(255, 215, 0, 0.15);
+  --card-shadow: 0 8px 32px 0 rgba(255, 215, 0, 0.04);
+}
+
+/* 2. 구스타프 클림트 (data-theme='synthwave') - 황금 키스 스킨 */
+[data-theme='synthwave'] {
+  --bg-primary: #180e07;                   /* 청동 갈색 */
+  --bg-secondary: rgba(32, 20, 12, 0.7);
+  --bg-tertiary: rgba(45, 28, 16, 0.5);
+  --accent-color: #d4af37;                 /* 클림트 골드 */
+  --accent-glow: rgba(212, 175, 55, 0.4);
+  --secondary-color: #9c27b0;              /* 아르누보 바이올렛 */
+  --secondary-glow: rgba(156, 39, 176, 0.3);
+  --text-main: #f5ede3;
+  --text-muted: #a38f7e;
+  --border-color: rgba(212, 175, 55, 0.15);
+  --card-shadow: 0 8px 32px 0 rgba(212, 175, 55, 0.04);
+}
+
+/* 3. 피에트 몬드리안 (data-theme='monochrome') - 바우하우스 삼원색 스킨 */
+[data-theme='monochrome'] {
+  --bg-primary: #121212;                   /* 갤러리 다크 차콜 */
+  --bg-secondary: rgba(25, 25, 25, 0.75);
+  --bg-tertiary: rgba(40, 40, 40, 0.5);
+  --accent-color: #e72a2a;                 /* 몬드리안 레드 */
+  --accent-glow: rgba(231, 42, 42, 0.35);
+  --secondary-color: #2261e0;              /* 몬드리안 블루 */
+  --secondary-glow: rgba(34, 97, 224, 0.3);
+  --text-main: #ffffff;
+  --text-muted: #777777;
+  --border-color: rgba(255, 255, 255, 0.12);
+  --card-shadow: 0 8px 32px 0 rgba(255, 255, 255, 0.02);
+}
+
+/* 4. 마크 로스코 (data-theme='glitch') - 붉은 색면 스킨 */
+[data-theme='glitch'] {
+  --bg-primary: #170608;                   /* 버건디 블랙 */
+  --bg-secondary: rgba(34, 8, 14, 0.7);
+  --bg-tertiary: rgba(50, 12, 20, 0.5);
+  --accent-color: #ff6b35;                 /* 노을빛 오렌지 */
+  --accent-glow: rgba(255, 107, 53, 0.4);
+  --secondary-color: #791e60;              /* 딥 플럼 와인 */
+  --secondary-glow: rgba(121, 30, 96, 0.3);
+  --text-main: #f8f1f2;
+  --text-muted: #b08e94;
+  --border-color: rgba(255, 107, 53, 0.15);
+  --card-shadow: 0 8px 32px 0 rgba(255, 107, 53, 0.04);
+}
+
+/* 5. 데이비드 호크니 (data-theme='matrix') - 캘리포니아 수영장 스킨 */
+[data-theme='matrix'] {
+  --bg-primary: #081721;                   /* 딥 풀 블루 */
+  --bg-secondary: rgba(12, 34, 48, 0.7);
+  --bg-tertiary: rgba(20, 50, 70, 0.5);
+  --accent-color: #2ac7d2;                 /* 수영장 민트 사이언 */
+  --accent-glow: rgba(42, 199, 210, 0.4);
+  --secondary-color: #ff9aa2;              /* 캘리포니아 로즈 핑크 */
+  --secondary-glow: rgba(255, 154, 162, 0.3);
+  --text-main: #e4f2f5;
+  --text-muted: #7ea1ad;
+  --border-color: rgba(42, 199, 210, 0.15);
+  --card-shadow: 0 8px 32px 0 rgba(42, 199, 210, 0.04);
+}
+
+/* 미술 갤러리 도록 풍 글래스모피즘 공통 구조 */
+.glass-panel {
+  background: var(--bg-secondary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  color: var(--text-main);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
