@@ -663,7 +663,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
                 const imgData = octx.getImageData(0, 0, cols, rows);
                 const data = imgData.data;
 
-                ctx.font = `${dynBgFontSize}px var(--font-mono)`;
+                ctx.font = `${dynBgFontSize}px 'Fira Code', 'Courier New', Courier, monospace`;
                 ctx.textBaseline = 'top';
 
                 for (let y = 0; y < rows; y++) {
@@ -803,7 +803,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           }
         });
 
-        ctx.font = `bold ${dynObjFontSize}px var(--font-mono)`;
+        ctx.font = `bold ${dynObjFontSize}px 'Fira Code', 'Courier New', Courier, monospace`;
         ctx.textBaseline = 'top';
 
         for (let y = 0; y < objRows; y++) {
@@ -878,7 +878,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           const barWidth = maxW / barCount;
           const dataStep = Math.floor(frequencyData.length / barCount);
           
-          ctx.font = `bold ${Math.max(10, dynObjFontSize - 2)}px var(--font-mono)`;
+          ctx.font = `bold ${Math.max(10, dynObjFontSize - 2)}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           
           for (let i = 0; i < barCount; i++) {
@@ -913,7 +913,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           const maxW = width * (scaledSpectrumRadius / 250);
           const startX = centerX - maxW / 2;
 
-          ctx.font = `bold ${dynObjFontSize}px var(--font-mono)`;
+          ctx.font = `bold ${dynObjFontSize}px 'Fira Code', 'Courier New', Courier, monospace`;
           
           for (let i = 0; i < wavePoints; i++) {
             const val = timeData[i * step] || 128;
@@ -938,7 +938,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           const ringPoints = 64;
           const dataStep = Math.floor(frequencyData.length / ringPoints);
           
-          ctx.font = `bold ${Math.max(10, dynObjFontSize - 2)}px var(--font-mono)`;
+          ctx.font = `bold ${Math.max(10, dynObjFontSize - 2)}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           
@@ -973,7 +973,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           const ringPoints = 80;
           const dataStep = Math.floor(frequencyData.length / ringPoints);
           
-          ctx.font = `bold ${dynObjFontSize}px var(--font-mono)`;
+          ctx.font = `bold ${dynObjFontSize}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           
@@ -1002,7 +1002,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           const particleCount = 48;
           const dataStep = Math.floor(frequencyData.length / particleCount);
           
-          ctx.font = `${dynObjFontSize}px var(--font-mono)`;
+          ctx.font = `${dynObjFontSize}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
@@ -1030,7 +1030,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           const pointsPerRing = 24;
           const dataStep = Math.floor(frequencyData.length / (ringCount * pointsPerRing));
 
-          ctx.font = `bold ${Math.max(9, dynObjFontSize - 4)}px var(--font-mono)`;
+          ctx.font = `bold ${Math.max(9, dynObjFontSize - 4)}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           
           for (let r = 0; r < ringCount; r++) {
@@ -1064,7 +1064,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           const bands = 32;
           const dataStep = Math.floor(frequencyData.length / bands);
           
-          ctx.font = `bold ${Math.max(10, dynObjFontSize - 2)}px var(--font-mono)`;
+          ctx.font = `bold ${Math.max(10, dynObjFontSize - 2)}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           
@@ -1111,7 +1111,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           const radialPoints = 72;
           const dataStep = Math.floor(frequencyData.length / radialPoints);
           
-          ctx.font = `bold ${Math.max(10, dynObjFontSize - 2)}px var(--font-mono)`;
+          ctx.font = `bold ${Math.max(10, dynObjFontSize - 2)}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
@@ -1143,7 +1143,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           const spiralPoints = 120;
           const dataStep = Math.floor(frequencyData.length / spiralPoints);
           
-          ctx.font = `bold ${Math.max(8, dynObjFontSize - 3)}px var(--font-mono)`;
+          ctx.font = `bold ${Math.max(8, dynObjFontSize - 3)}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
@@ -1174,7 +1174,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           const bands = 24;
           const dataStep = Math.floor(frequencyData.length / bands);
           
-          ctx.font = `bold ${Math.max(9, dynObjFontSize - 2)}px var(--font-mono)`;
+          ctx.font = `bold ${Math.max(9, dynObjFontSize - 2)}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
@@ -1207,7 +1207,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           // Scale factor: spectrumRadius drives the overall body size (100 = default)
           const smScale = (current.spectrumRadius / 100) * scaleFactor;
           const smFontSize = Math.max(8, Math.round((dynObjFontSize + 2) * smScale));
-          ctx.font = `bold ${smFontSize}px var(--font-mono)`;
+          ctx.font = `bold ${smFontSize}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
@@ -1270,7 +1270,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
         else if (current.overlayMode === 'robot') {
           const rbScale = (current.spectrumRadius / 100) * scaleFactor;
           const rbFontSize = Math.max(8, Math.round((dynObjFontSize + 1) * rbScale));
-          ctx.font = `bold ${rbFontSize}px var(--font-mono)`;
+          ctx.font = `bold ${rbFontSize}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
@@ -1330,7 +1330,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
         else if (current.overlayMode === 'cat') {
           const catScale = (current.spectrumRadius / 100) * scaleFactor;
           const catFont = Math.max(8, Math.round((dynObjFontSize + 2) * catScale));
-          ctx.font = `bold ${catFont}px var(--font-mono)`;
+          ctx.font = `bold ${catFont}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
@@ -1386,7 +1386,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
         else if (current.overlayMode === 'dog') {
           const dogScale = (current.spectrumRadius / 100) * scaleFactor;
           const dogFont = Math.max(8, Math.round((dynObjFontSize + 2) * dogScale));
-          ctx.font = `bold ${dogFont}px var(--font-mono)`;
+          ctx.font = `bold ${dogFont}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
@@ -1444,7 +1444,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
         // M. HEARTBEAT PULSE - DYNAMIC ECG GRAPH WITH ASCENDING HEART PARTICLES [NEW]
         else if (current.overlayMode === 'heartbeat') {
           // 1. Draw baseline heartbeat path
-          ctx.font = `bold ${dynObjFontSize}px var(--font-mono)`;
+          ctx.font = `bold ${dynObjFontSize}px 'Fira Code', 'Courier New', Courier, monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
@@ -1512,7 +1512,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
               continue;
             }
 
-            ctx.font = `bold ${pt.size}px var(--font-mono)`;
+            ctx.font = `bold ${pt.size}px 'Fira Code', 'Courier New', Courier, monospace`;
             ctx.fillStyle = lerpColor(specPalette.secondary, specPalette.primary, pt.alpha);
             ctx.globalAlpha = pt.alpha;
             ctx.fillText(pt.char, pt.x, pt.y);
