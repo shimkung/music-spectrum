@@ -180,6 +180,7 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
   
   const [imageLoaded, setImageLoaded] = useState(false);
   const [gridSize, setGridSize] = useState({ cols: 0, rows: 0 });
+  const offscreenCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [brightnessGrid, setBrightnessGrid] = useState<number[][]>([]);
   const [cursor, setCursor] = useState<'grab' | 'grabbing'>('grab');
   const [canvasWidth, setCanvasWidth] = useState<number>(800);
@@ -608,33 +609,92 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
           ctx.restore();
         } 
         
-        else if (current.backdropMode === 'ascii' && brightnessGrid.length > 0) {
+        else if (current.backdropMode === 'ascii') {
           ctx.save();
-          ctx.font = `${dynBgFontSize}px var(--font-mono)`;
-          ctx.textBaseline = 'top';
-
-          const rows = brightnessGrid.length;
-          const cols = brightnessGrid[0].length;
-
-          for (let y = 0; y < rows; y++) {
-            for (let x = 0; x < cols; x++) {
-              const lum = brightnessGrid[y][x];
-              if (lum < 0.03) continue;
-
-              if (current.silhouetteMode === 'bright' && lum < current.silhouetteThreshold) {
-                continue;
-              }
-              if (current.silhouetteMode === 'dark' && lum > current.silhouetteThreshold) {
-                continue;
-              }
-
-              const modifiedLum = Math.min(1.0, lum * current.imageBrightness);
-              const char = getAsciiChar(Math.round(modifiedLum * 255), current.backdropCharSet, false);
+          
+          const cols = Math.floor(width / dynBgFontWidth);
+          const rows = Math.floor(height / dynBgFontSize);
+          
+          if (cols > 0 && rows > 0 && imageCacheRef.current) {
+            // Lazy load offscreen canvas
+            if (!offscreenCanvasRef.current) {
+              offscreenCanvasRef.current = document.createElement('canvas');
+            }
+            const offscreen = offscreenCanvasRef.current;
+            if (offscreen.width !== cols || offscreen.height !== rows) {
+              offscreen.width = cols;
+              offscreen.height = rows;
+            }
+            
+            const octx = offscreen.getContext('2d');
+            const img = imageCacheRef.current;
+            
+            if (octx && img) {
+              octx.clearRect(0, 0, cols, rows);
               
-              if (char !== ' ') {
-                ctx.fillStyle = lerpColor(bSecondary, bPrimary, modifiedLum);
-                ctx.globalAlpha = current.imageOpacity * modifiedLum;
-                ctx.fillText(char, x * dynBgFontWidth, y * dynBgFontSize);
+              const imgRatio = img.width / img.height;
+              const canvasRatio = cols / rows;
+              let drawW = cols;
+              let drawH = rows;
+              let dx = 0;
+              let dy = 0;
+
+              if (canvasRatio > imgRatio) {
+                drawH = cols / imgRatio;
+                dy = (rows - drawH) / 2;
+              } else {
+                drawW = rows * imgRatio;
+                dx = (cols - drawW) / 2;
+              }
+
+              // Apply drag & zoom offsets to grid analysis (normalized to current dimensions)
+              const scale = imageScaleRef.current;
+              const gridOffsetX = (imageOffsetXRef.current / (preRecordSizeRef.current?.width || width)) * cols;
+              const gridOffsetY = (imageOffsetYRef.current / (preRecordSizeRef.current?.height || height)) * rows;
+
+              const scaledW = drawW * scale;
+              const scaledH = drawH * scale;
+              const finalDx = dx + gridOffsetX + (drawW - scaledW) / 2;
+              const finalDy = dy + gridOffsetY + (rows - scaledH) / 2;
+
+              octx.drawImage(img, finalDx, finalDy, scaledW, scaledH);
+
+              try {
+                const imgData = octx.getImageData(0, 0, cols, rows);
+                const data = imgData.data;
+
+                ctx.font = `${dynBgFontSize}px var(--font-mono)`;
+                ctx.textBaseline = 'top';
+
+                for (let y = 0; y < rows; y++) {
+                  for (let x = 0; x < cols; x++) {
+                    const idx = (y * cols + x) * 4;
+                    const r = data[idx];
+                    const g = data[idx + 1];
+                    const b = data[idx + 2];
+                    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0;
+
+                    if (lum < 0.03) continue;
+
+                    if (current.silhouetteMode === 'bright' && lum < current.silhouetteThreshold) {
+                      continue;
+                    }
+                    if (current.silhouetteMode === 'dark' && lum > current.silhouetteThreshold) {
+                      continue;
+                    }
+
+                    const modifiedLum = Math.min(1.0, lum * current.imageBrightness);
+                    const char = getAsciiChar(Math.round(modifiedLum * 255), current.backdropCharSet, false);
+                    
+                    if (char !== ' ') {
+                      ctx.fillStyle = lerpColor(bSecondary, bPrimary, modifiedLum);
+                      ctx.globalAlpha = current.imageOpacity * modifiedLum;
+                      ctx.fillText(char, x * dynBgFontWidth, y * dynBgFontSize);
+                    }
+                  }
+                }
+              } catch (e) {
+                console.error('[ASCII Render] Image data security or extraction error', e);
               }
             }
           }
@@ -1410,29 +1470,29 @@ export const VisualizerCanvas: React.FC<VisualizerCanvasProps> = ({
             if (Math.abs(sinVal) > 0.93) {
               const spikeSign = sinVal > 0 ? 1 : -1;
               const bassMultiplier = isPlaying ? (0.2 + bass * 1.5) : 0.2;
-              ecgOffset = spikeSign * 65 * bassMultiplier * Math.pow(Math.abs(sinVal), 18);
+              ecgOffset = spikeSign * 65 * bassMultiplier * Math.pow(Math.abs(sinVal), 18) * scaleFactor;
             }
 
-            const py = centerY + current.spectrumYOffset - ecgOffset;
+            const py = centerY + (current.spectrumYOffset * scaleFactor) - ecgOffset;
 
             // Render QRS ECG peaks
             let ecgChar = '─';
-            if (Math.abs(ecgOffset) > 40) ecgChar = '║';
-            else if (Math.abs(ecgOffset) > 15) ecgChar = '│';
-            else if (Math.abs(ecgOffset) > 2) ecgChar = '╱';
+            if (Math.abs(ecgOffset) > 40 * scaleFactor) ecgChar = '║';
+            else if (Math.abs(ecgOffset) > 15 * scaleFactor) ecgChar = '│';
+            else if (Math.abs(ecgOffset) > 2 * scaleFactor) ecgChar = '╱';
 
-            ctx.fillStyle = lerpColor(specPalette.secondary, specPalette.primary, Math.min(1, Math.abs(ecgOffset)/60));
+            ctx.fillStyle = lerpColor(specPalette.secondary, specPalette.primary, Math.min(1, Math.abs(ecgOffset)/(60 * scaleFactor)));
             ctx.fillText(ecgChar, px, py);
 
             // Trigger Heart Particles when a massive ECG peak hits
-            if (isPlaying && bass > 0.72 && Math.abs(ecgOffset) > 55 && Math.random() < 0.03) {
+            if (isPlaying && bass > 0.72 && Math.abs(ecgOffset) > 55 * scaleFactor && Math.random() < 0.03) {
               heartbeatParticlesRef.current.push({
                 x: px,
-                y: py - 10,
+                y: py - 10 * scaleFactor,
                 char: Math.random() < 0.5 ? '♥' : '♡',
-                speedY: -(1.5 + Math.random() * 2),
-                speedX: (Math.random() - 0.5) * 1.5,
-                size: Math.round(9 + Math.random() * 8),
+                speedY: -(1.5 + Math.random() * 2) * scaleFactor,
+                speedX: (Math.random() - 0.5) * 1.5 * scaleFactor,
+                size: Math.round((9 + Math.random() * 8) * scaleFactor),
                 alpha: 1.0
               });
             }
